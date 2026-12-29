@@ -1,0 +1,56 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "1. Camera, practice",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "elderguard",
+      "console": "integratedTerminal",
+      "args": [
+        "camera",
+        "--practice"
+      ]
+    },
+    {
+      "name": "2. Camera, real alerts",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "elderguard",
+      "console": "integratedTerminal",
+      "args": [
+        "camera"
+      ]
+    },
+    {
+      "name": "3. Video file in a window",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "elderguard",
+      "console": "integratedTerminal",
+      "args": [
+        "camera",
+        "--practice",
+        "--source",
+        "${input:clip}"
+      ]
+    },
+    {
+      "name": "4. Stick figure demo in the browser",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "elderguard",
+      "console": "integratedTerminal",
+      "args": [
+        "demo"
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "clip",
+      "type": "promptString",
+      "description": "Full path to a video file"
+    }
+  ]
+}

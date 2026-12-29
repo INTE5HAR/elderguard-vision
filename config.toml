@@ -1,0 +1,18 @@
+# Settings for `elderguard run` and `elderguard camera`. All timers are in seconds.
+# These are starting values to tune, not clinical guidance.
+
+voice = true                # say "Are you okay?" and sound the local alarm
+
+[timers]
+floor_after_fall = 3        # a fall, then this long on the floor, opens an incident
+hidden_after_fall = 10      # a fall, then not seen getting up for this long, opens one too
+lying_without_fall = 60     # lying on the floor this long opens one without a fall
+recovery = 15               # continuously upright this long closes it, before any alert
+tier1 = 30                  # message the primary contact
+tier2 = 120                 # message everyone
+tier3 = 300                 # tell everyone to call emergency services
+tier3_repeat = 300          # and repeat this often until someone responds
+on_it_pause = 600           # how long "On it" pauses the alerts
+feed_lost = 10              # warn after this long without a picture
+
+# [detector] accepts any setting from DetectorSettings in elderguard/detector.py

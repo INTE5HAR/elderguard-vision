@@ -1,0 +1,47 @@
+[project]
+name = "elderguard-vision"
+version = "0.1.0"
+description = "Local fall detection that keeps an incident open until someone resolves it. Research prototype, not a medical device."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "fastapi>=0.170.1",
+    "httpx>=0.29.0",
+    "numpy>=2.4.6",
+    "onnxruntime>=1.32.0",
+    "opencv-python>=5.1.0",
+    "python-dotenv>=1.2.5",
+    "rtmlib>=0.0.16",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+elderguard = "elderguard.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["elderguard"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"elderguard/synthetic.py" = ["E501"]  # pose tables read better on one line
